@@ -1,4 +1,5 @@
-import Games from './Components/Games.jsx';
+import React from "react";
+import Games from "./Components/Games.jsx";
 
 function App() {
   return (
