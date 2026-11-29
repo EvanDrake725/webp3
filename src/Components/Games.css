@@ -11,12 +11,6 @@
   margin-bottom: 10px;
 }
 
-.subtitle {
-  color: #666;
-  margin-bottom: 25px;
-  font-size: 1.1rem;
-}
-
 button {
   background-color: #347a4b;
   color: white;
@@ -27,10 +21,6 @@ button {
   cursor: pointer;
   font-size: 15px;
   transition: background-color 0.2s;
-}
-
-button:hover {
-  background-color: #205432;
 }
 
 .search {
@@ -75,11 +65,6 @@ button:hover {
   padding: 20px;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.game-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
 }
 
 .game-card h2 {

@@ -12,29 +12,42 @@ const Games=()=>{
     useEffect(() => {
         fetchGames();
     }, []);
-
    const fetchGames = async () => {
   try {
     const response = await fetch(API_URL);
     const data = await response.json();
-
     console.log(data);
-
     setGames(data.data);
   } catch (error) {
     console.log("Error:", error);
   }
 };
-
+const searchHoTGames = async () => {
+  const terms = ["Ocarina", "Majora","Wind", "Twilight"];
+  try {
+    const responses = await Promise.all(
+      terms.map(term =>
+        fetch(`${API_URL}?name=${encodeURIComponent(term)}`)
+      )
+    );
+    const results = await Promise.all(
+      responses.map(response => response.json())
+    );
+    const matches = results.flatMap(data => data.data);
+    setFoundGames(matches);
+  } catch (error) {
+    console.log("Error:", error);
+    setFoundGames([]);
+    setMessage("Something went wrong!");
+  }
+};
 const searchGames = async () => {
     const term = searchTerm.trim();
-
   if (term === "") {
     setFoundGames([]);
     setMessage("Search your favorite Zelda game!");
     return;
   }
-
   try {
     const response = await fetch(
       `${API_URL}?name=${encodeURIComponent(term)}`
@@ -55,8 +68,8 @@ const searchGames = async () => {
 };
     return(
         <div className="games-container">
-            <h1>Games</h1>
-            <button onClick={fetchGames}>Get Games</button>
+            <h1>Zelda Game Info</h1>
+            <button onClick={searchHoTGames}>Search Hero of Time Games</button>
             <div className="search">
                 <input 
                 type="text"
@@ -68,7 +81,7 @@ const searchGames = async () => {
             {message && <p className="message">{message}</p>}
             {foundGames.length>0 && (
                 <div>
-                    <h2>Search Results</h2>
+                    <h2>Game Info</h2>
                     <div className="game-list">
                         {foundGames.map((game)=>(
                             <GameCard key={game.id} game={game}/>
@@ -78,7 +91,7 @@ const searchGames = async () => {
         )}
             {games.length>0 && (
                     <div>
-                        <h2>Search Results</h2>
+                        <h2>Game Info</h2>
                         <div className="game-list">
                             {games.map((game)=>(
                                 <GameCard key={game.id} game={game} />
@@ -89,5 +102,4 @@ const searchGames = async () => {
         </div>
     );
 };
-
 export default Games;
